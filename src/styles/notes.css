@@ -678,3 +678,131 @@ details[open] > .pf-copy-more {
 @media (max-width: 379px) {
   .pf-notes-work { display: none; }
 }
+
+/* A card in its product's theme sets the palette inline, so focus can't swap
+   it; it gets a ring in the product's own accent instead. */
+.pf-work-card[data-themed]:focus-visible {
+  outline: 3px solid var(--wc-mark);
+  outline-offset: 3px;
+}
+
+/* ---- /work card signatures: a glimpse of each product ---------------------
+   Ambient loops are slow and small; the rest plays when the card is hovered or
+   focused. Reduced motion shows every element in its finished state. */
+.pf-sig { pointer-events: none; }
+
+/* Wrapper Test: the 13 segments fill in turn. */
+.pf-work-card:is(:hover, :focus-visible) .pf-sig-seg { animation: pf-sig-fill 0.3s ease forwards; }
+@keyframes pf-sig-fill { to { background: #ffd60a; } }
+
+/* Production Kit: ticks pop in. */
+.pf-work-card:is(:hover, :focus-visible) .pf-sig-tick { animation: pf-sig-pop 0.35s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes pf-sig-pop { from { transform: scale(0); opacity: 0; } }
+
+/* Signal and ioti: a live dot that pings. */
+.pf-sig-ping { position: relative; }
+.pf-sig-ping::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: 0 0 0 0 currentColor; animation: pf-sig-ping 1.8s ease-out infinite;
+}
+@keyframes pf-sig-ping { to { box-shadow: 0 0 0 7px transparent; } }
+
+/* Signal: the score bar fills to its score. */
+.pf-sig-bar { width: var(--w); transition: width 0.9s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) {
+  .pf-sig-bar { width: 30%; }
+  .pf-work-card:is(:hover, :focus-visible) .pf-sig-bar { width: var(--w); }
+}
+
+/* Reel Rig: the voice waveform plays; the record dot blinks. */
+.pf-sig-wave { transform-origin: center; animation: pf-sig-wave 1.1s ease-in-out infinite alternate; }
+@keyframes pf-sig-wave { from { transform: scaleY(0.35); } }
+.pf-sig-rec { animation: pf-sig-blink 1.4s steps(1) infinite; }
+@keyframes pf-sig-blink { 50% { opacity: 0.15; } }
+
+/* Outreach queue: the first Call button rings. */
+.pf-sig-ring { animation: pf-sig-ring 2.2s ease-in-out infinite; }
+@keyframes pf-sig-ring {
+  0%, 60%, 100% { box-shadow: 0 0 0 0 rgba(98, 54, 217, 0.45); transform: none; }
+  70% { transform: rotate(-4deg); }
+  80% { box-shadow: 0 0 0 6px rgba(98, 54, 217, 0); transform: rotate(4deg); }
+  90% { transform: rotate(-2deg); }
+}
+
+
+/* The Gourmet Address: the arched doors open. */
+.pf-sig-door { transition: transform 0.9s cubic-bezier(.77, 0, .18, 1); }
+.pf-work-card:is(:hover, :focus-visible) .pf-sig-door-l { transform: translateX(-100%); }
+.pf-work-card:is(:hover, :focus-visible) .pf-sig-door-r { transform: translateX(100%); }
+
+
+
+/* Sonee Sports: a runner crosses the track and earns a point. */
+.pf-sig-run { animation: pf-sig-run 3.2s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes pf-sig-run { from { left: 0; } 85%, to { left: calc(100% - 10px); } }
+.pf-sig-earn { opacity: 0; animation: pf-sig-earn 3.2s ease infinite; }
+@keyframes pf-sig-earn { 0%, 82% { opacity: 0; transform: translateY(4px); } 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+
+/* LA-PTE: words are graded one by one. */
+.pf-sig-word { transition: background 0.3s ease; }
+.pf-work-card:is(:hover, :focus-visible) .pf-sig-word { animation: pf-sig-grade 0.3s ease forwards; }
+@keyframes pf-sig-grade { to { background: var(--k); } }
+@media (hover: none) { .pf-sig-word { background: var(--k) !important; } }
+
+/* Outreach platform: the coach's line types itself; a lead travels the channels. */
+.pf-sig-type { display: inline-block; clip-path: inset(0 0 0 0); animation: pf-sig-type 5s steps(40, end) infinite; }
+@keyframes pf-sig-type { 0% { clip-path: inset(0 100% 0 0); } 45%, 92% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+.pf-sig-travel { animation: pf-sig-travel 3.6s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes pf-sig-travel { from { left: 14px; opacity: 0; } 10% { opacity: 1; } 85% { left: calc(100% - 64px); opacity: 1; } to { left: calc(100% - 64px); opacity: 0; } }
+
+/* Nakshatra Vedshala: the moon's path draws itself and the moon rides it. */
+.pf-sig-draw { stroke-dashoffset: 0; animation: pf-sig-draw 14s linear infinite; }
+@keyframes pf-sig-draw { to { stroke-dashoffset: -120; } }
+.pf-sig-moon {
+  position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 99px;
+  background: #f4efe2; box-shadow: 0 0 0 6px rgba(244,239,226,.08), 0 0 22px 6px rgba(244,239,226,.35);
+  offset-rotate: 0deg; animation: pf-sig-moon 16s ease-in-out infinite alternate;
+}
+@keyframes pf-sig-moon { from { offset-distance: 4%; } to { offset-distance: 96%; } }
+
+/* ZEISS: a live sample drifts under the objective; focus pulls in and out. */
+.pf-sig-drift { animation: pf-sig-drift 18s ease-in-out infinite alternate; }
+@keyframes pf-sig-drift { to { transform: translate(-14px, 8px) rotate(2deg); } }
+.pf-sig-focus-pull { animation: pf-sig-focus 7s ease-in-out infinite; }
+@keyframes pf-sig-focus { 0%, 100% { filter: blur(2.5px); transform: scale(1.04); } 40%, 70% { filter: none; transform: none; } }
+.pf-work-card:is(:hover, :focus-visible) .pf-sig-focus-pull { animation-duration: 3s; }
+.pf-sig-reticle { animation: pf-sig-reticle 7s ease-in-out infinite; }
+@keyframes pf-sig-reticle { 0%, 100% { transform: scale(1.25); opacity: .25; } 40%, 70% { transform: none; opacity: .7; } }
+.pf-sig-blink { animation: pf-sig-blink2 1.6s ease-in-out infinite; }
+@keyframes pf-sig-blink2 { 50% { opacity: .25; } }
+
+/* ioti: the conveyor runs, parts ride it, and the three rings fill on hover. */
+.pf-sig-belt {
+  background: repeating-linear-gradient(90deg, #1a2448 0 10px, #222d57 10px 20px);
+  animation: pf-sig-belt 1s linear infinite;
+}
+@keyframes pf-sig-belt { to { background-position: 20px 0; } }
+.pf-sig-box { left: -16px; animation: pf-sig-box 3.9s linear infinite; }
+@keyframes pf-sig-box { to { left: calc(100% + 2px); } }
+.pf-sig-ringfill { stroke-dasharray: calc(var(--v) * 0.45) 100; transition: stroke-dasharray 1s cubic-bezier(.2, .8, .2, 1); }
+.pf-work-card:is(:hover, :focus-visible) .pf-sig-ringfill { stroke-dasharray: var(--v) 100; }
+
+/* AppWalker: steam rises off the pan under the camera. */
+.pf-sig-steam { animation: pf-sig-steam 3.4s ease-out infinite; }
+@keyframes pf-sig-steam { from { transform: translateY(10px) scale(.7); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-40px) scale(1.4); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-sig *, .pf-sig { animation: none !important; transition: none !important; }
+  .pf-sig-seg { background: #ffd60a !important; }
+  .pf-sig-word { background: var(--k) !important; }
+  .pf-sig-run { left: calc(100% - 10px); }
+  .pf-sig-earn { opacity: 1; }
+  .pf-sig-type { clip-path: none; }
+  .pf-sig-travel { display: none; }
+  .pf-sig-bar { width: var(--w) !important; }
+  .pf-sig-door { display: none; }
+  .pf-sig-focus-pull { filter: none; transform: none; }
+  .pf-sig-moon { offset-distance: 60%; }
+  .pf-sig-box { left: 40%; }
+  .pf-sig-ringfill { stroke-dasharray: var(--v) 100; }
+}

@@ -1,10 +1,13 @@
 import { useState } from 'react';
-import { Link } from 'vite-react-ssg';
+import type { CSSProperties } from 'react';
+import { Head, Link } from 'vite-react-ssg';
 import { c, display, heading, label, px, rule, s, stretch } from '@/components/brand/tokens';
 import NotesShell, { Column } from '@/components/notes/NotesShell';
 import { Seo, ORIGIN, PORTFOLIO_ORIGIN } from '@/components/Seo';
 import { BUSINESS_REF, PERSON_ID } from '@/lib/schema';
 import { kindLabel, studyPath, visibleStudies, type Study } from '@/data/caseStudies';
+import { cardThemes, THEME_FONTS_HREF, type CardTheme } from '@/data/cardThemes';
+import { cardLayout } from '@/components/work/CardLayouts';
 
 type Filter = 'all' | 'client' | 'personal' | 'mobile';
 
@@ -19,12 +22,13 @@ const FILTERS: { key: Filter; label: string; test: (s: Study) => boolean }[] = [
   { key: 'mobile', label: 'MOBILE', test: (s) => s.platform === 'Mobile' },
 ];
 
-const Tag = ({ children, strong }: { children: React.ReactNode; strong?: boolean }) => (
+const Tag = ({ children, strong, t }: { children: React.ReactNode; strong?: boolean; t?: CardTheme }) => (
   <span
     style={{
       padding: px(s[1], s[3]),
-      border: `${rule.hair}px solid var(--wc-edge)`,
-      ...label(10, 700, 0.12),
+      border: `${t?.pill ? 1 : rule.hair}px solid var(--wc-edge)`,
+      borderRadius: t?.pill ? 999 : 0,
+      ...(t ? { font: `600 ${t.labelSize}px/1.4 ${t.label}`, letterSpacing: '0.08em', textTransform: 'uppercase' } : label(10, 700, 0.12)),
       color: strong ? 'var(--wc-mark)' : 'var(--wc-ink)',
       whiteSpace: 'nowrap',
     }}
@@ -33,35 +37,141 @@ const Tag = ({ children, strong }: { children: React.ReactNode; strong?: boolean
   </span>
 );
 
-const Card = ({ study }: { study: Study }) => (
-  <li style={{ display: 'flex' }}>
-    <Link
-      to={studyPath(study)}
-      className="pf-work-card"
+/** The card's palette as the CSS variables `.pf-work-card` already reads. */
+const themeVars = (t: CardTheme) =>
+  ({
+    '--wc-ink': t.ink,
+    '--wc-body': t.body,
+    '--wc-dim': t.dim,
+    '--wc-mark': t.mark,
+    '--wc-edge': t.edge,
+    background: t.bg,
+    backgroundImage: t.bgImage,
+    backgroundSize: t.bgImage?.includes('90deg') ? '24px 24px' : undefined,
+    borderColor: t.border,
+    borderRadius: t.radius,
+  }) as CSSProperties;
+
+const Name = ({ study, t }: { study: Study; t?: CardTheme }) => {
+  if (!t) return <h2 style={{ margin: 0, ...heading('d6', { vw: true }), color: 'var(--wc-ink)' }}>{study.name}</h2>;
+  const hl = t.headHighlight;
+  return (
+    <h2
       style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: s[4],
-        width: '100%',
-        padding: px(s[6], s[6]),
-        border: `${rule.base}px solid ${c.ink}`,
-        textDecoration: 'none',
+        margin: 0,
+        font: `${t.headItalic ? 'italic ' : ''}${t.headWeight} ${t.headSize}px/1.05 ${t.head}`,
+        letterSpacing: t.headUpper ? '-0.01em' : '-0.015em',
+        textTransform: t.headUpper ? 'uppercase' : 'none',
+        color: 'var(--wc-ink)',
       }}
     >
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: s[2] }}>
-        <Tag strong>{kindLabel[study.kind]}</Tag>
-        <Tag>{study.platform.toUpperCase()}</Tag>
-        {study.status === 'pending' && <Tag>PENDING · DEV ONLY</Tag>}
-      </div>
-      <h2 style={{ margin: 0, ...heading('d6', { vw: true }), color: 'var(--wc-ink)' }}>{study.name}</h2>
-      {study.client && (
-        <p style={{ margin: 0, ...label(10, 500, 0.12), color: 'var(--wc-dim)' }}>CLIENT · {study.client.toUpperCase()}</p>
+      {hl ? (
+        <span style={{ background: hl.bg, color: hl.ink, padding: '0 6px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }}>
+          {study.name}
+        </span>
+      ) : (
+        study.name
       )}
-      <p style={{ margin: 0, font: `400 16px/1.5 ${display}`, color: 'var(--wc-body)', flex: 1 }}>{study.result}</p>
-      <span style={{ ...label(10, 700, 0.14), color: 'var(--wc-mark)' }}>READ THE CASE STUDY →</span>
-    </Link>
-  </li>
-);
+    </h2>
+  );
+};
+
+/**
+ * One card. A study with an entry in `cardThemes` wears its product's design;
+ * the rest keep the house card.
+ */
+const Card = ({ study }: { study: Study }) => {
+  const t = cardThemes[study.slug];
+  const layout = cardLayout(study);
+  if (t && layout)
+    return (
+      <li style={{ display: 'flex' }}>
+        <Link
+          to={studyPath(study)}
+          className="pf-work-card"
+          data-themed=""
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            width: '100%',
+            minHeight: 440,
+            border: `${rule.base}px solid ${c.ink}`,
+            textDecoration: 'none',
+            overflow: 'hidden',
+            ...themeVars(t),
+          }}
+        >
+          {layout}
+        </Link>
+      </li>
+    );
+  const k = t?.kicker;
+  return (
+    <li style={{ display: 'flex' }}>
+      <Link
+        to={studyPath(study)}
+        className="pf-work-card"
+        data-themed={t ? '' : undefined}
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: s[4],
+          width: '100%',
+          padding: px(s[6], s[6]),
+          border: `${rule.base}px solid ${c.ink}`,
+          textDecoration: 'none',
+          ...(t ? themeVars(t) : {}),
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: s[2] }}>
+          <Tag strong t={t}>
+            {kindLabel[study.kind]}
+          </Tag>
+          <Tag t={t}>{study.platform.toUpperCase()}</Tag>
+          {study.status === 'pending' && <Tag t={t}>PENDING · DEV ONLY</Tag>}
+        </div>
+        {k && (
+          <span
+            lang={k.lang}
+            style={{ font: `400 ${k.size}px/1.2 ${k.font}`, letterSpacing: k.lang ? 0 : '0.16em', color: k.color, marginBottom: -s[2] }}
+          >
+            {k.text}
+          </span>
+        )}
+        <Name study={study} t={t} />
+        {study.client && (
+          <p
+            style={{
+              margin: 0,
+              ...(t ? { font: `500 ${t.labelSize}px/1.4 ${t.label}`, letterSpacing: '0.1em', textTransform: 'uppercase' } : label(10, 500, 0.12)),
+              color: 'var(--wc-dim)',
+            }}
+          >
+            CLIENT · {study.client.toUpperCase()}
+          </p>
+        )}
+        <p
+          style={{
+            margin: 0,
+            font: t ? `400 ${t.text.includes('Cormorant') ? 19 : 16}px/1.5 ${t.text}` : `400 16px/1.5 ${display}`,
+            color: 'var(--wc-body)',
+            flex: 1,
+          }}
+        >
+          {study.short}
+        </p>
+        <span
+          style={{
+            ...(t ? { font: `700 ${t.labelSize}px/1.4 ${t.label}`, letterSpacing: '0.12em', textTransform: 'uppercase' } : label(10, 700, 0.14)),
+            color: 'var(--wc-mark)',
+          }}
+        >
+          READ THE CASE STUDY →
+        </span>
+      </Link>
+    </li>
+  );
+};
 
 /**
  * `/work`: every case study, filterable.
@@ -93,6 +203,9 @@ const WorkIndex = () => {
           publisher: BUSINESS_REF,
         }}
       />
+      <Head>
+        <link rel="stylesheet" href={THEME_FONTS_HREF} />
+      </Head>
       <Column wide>
         <h1
           style={{

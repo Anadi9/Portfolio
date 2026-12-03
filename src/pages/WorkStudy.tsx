@@ -145,7 +145,7 @@ const StudyPage = ({ study }: { study: Study }) => {
         <H2>What I built</H2>
         <Paras items={study.built} />
 
-        <ol style={{ listStyle: 'none', margin: px(s[7], 0, 0), padding: 0, borderTop: `${rule.base}px solid ${c.ink}` }}>
+        {study.decisions.length > 0 && <ol style={{ listStyle: 'none', margin: px(s[7], 0, 0), padding: 0, borderTop: `${rule.base}px solid ${c.ink}` }}>
           {study.decisions.map((d, i) => (
             <li
               key={d.head}
@@ -164,7 +164,7 @@ const StudyPage = ({ study }: { study: Study }) => {
               </div>
             </li>
           ))}
-        </ol>
+        </ol>}
 
         {study.proof && (
           <figure style={{ margin: px(s[9], 0, 0) }}>

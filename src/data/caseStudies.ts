@@ -42,6 +42,8 @@ export type Study = {
   description: string;
   /** One line under the card title: what came of it. */
   result: string;
+  /** The card's few words. The study page tells the rest. */
+  short: string;
 
   /** Client projects only. The employer it was delivered at is deliberately not shown. */
   client?: string;
@@ -93,6 +95,7 @@ export const studies: Study[] = [
     description:
       'A free 13-question diagnostic that scores an AI product on defensibility, failure design, cost floor and evaluation, and writes back a nine-section breakdown.',
     result: 'A free, 13-question diagnostic with a written nine-section breakdown and shareable scores.',
+    short: '13 questions. A score you can check.',
     role: 'Solo: questions, scoring, build',
     timeline: 'Sep 2026',
     platformLabel: 'Web',
@@ -153,6 +156,7 @@ export const studies: Study[] = [
     description:
       'Rules, Claude Code skills, templates and checklists that make Claude Code, Cursor, Lovable and Bolt write React, Next.js and Supabase code that survives real users.',
     result: 'Seven Claude Code skills, rules for four AI tools, and a sample RLS audit. Free download.',
+    short: 'The rules AI coding tools skip.',
     role: 'Solo: rules, skills, templates, delivery',
     timeline: 'Sep 2026',
     platformLabel: 'Web',
@@ -215,6 +219,7 @@ export const studies: Study[] = [
     description:
       'Signal finds companies showing buying signals, scores them 0–100 with a written rationale, and drafts outreach for a person to review. Next.js, Express, FastAPI, Groq and Supabase.',
     result: 'Scores leads 0–100 with a written rationale, and drafts outreach for a person to review.',
+    short: 'Leads scored, with the reasons.',
     role: 'Solo: product, pipeline, interface',
     timeline: 'Jun – Jul 2026',
     platformLabel: 'Web',
@@ -266,24 +271,213 @@ export const studies: Study[] = [
     cta: { lead: 'Thinking about an AI system like this for your business?', label: 'Talk to ANTA', href: 'https://theanta.com' },
   },
 
+  {
+    slug: 'reel-rig',
+    kind: 'personal',
+    platform: 'AI',
+    status: 'live',
+    name: 'Reel Rig',
+    title: 'Short-form video in my own voice, for nothing a month',
+    seoTitle: 'Reel Rig: a $0 pipeline for voiced vertical reels',
+    description:
+      'A local pipeline that turns a script into a finished 9:16 reel: a cloned voice from open-source TTS, scenes written as HTML and rendered with headless Chrome, and per-client brand kits.',
+    result: 'A script goes in and a finished, loudness-normalised 9:16 MP4 comes out, voiced in my own cloned voice.',
+    short: 'Script in, voiced reel out.',
+    role: 'Solo: pipeline, voice clone, reels',
+    timeline: 'Oct 2026',
+    platformLabel: 'Local · macOS',
+    stack: ['HyperFrames', 'Remotion', 'Chatterbox TTS', 'Kokoro · Piper', 'Whisper', 'GSAP', 'ffmpeg', 'Kaggle GPU'],
+    link: { href: 'https://github.com/Anadi9/reel-rig', label: 'Reel Rig on GitHub' },
+    problem: [
+      'Posting short videos every week means voiceover, motion graphics and editing every week. Paying a studio or an AI video subscription for that costs more than the reels earn.',
+      'Text-to-speech voices that come free sound like text-to-speech, and a feed in someone else’s voice is not my feed.',
+    ],
+    learned: [
+      'How to clone a voice with open-source TTS on a laptop: recording a clean training set, normalising it without crushing its dynamics, and tuning exaggeration and guidance until the clone reads at my speaking pace.',
+      'How to check a voice by machine before checking it by ear: every line is transcribed back with Whisper, and a take that mishears a word is rendered again.',
+      'Two ways of writing video as code: React components in Remotion, and HTML with GSAP timelines in HyperFrames.',
+    ],
+    built: [
+      'One command, `reel.sh`, with four steps: voice, new, check, render. It renders the voiceover sentence by sentence, scaffolds a HyperFrames film from a brief, checks it, and renders a 1080×1920 MP4 at −14 LUFS.',
+      'Per-client brand kits, so the same command produces a reel in another client’s voice, palette, fonts and rules, written to that client’s own output folder.',
+    ],
+    decisions: [
+      {
+        head: 'A bake-off before picking an engine',
+        body: 'The same reel was built in Remotion and in HyperFrames and rendered back to back. The pictures matched almost frame for frame; HyperFrames used about a quarter of the CPU time. New reels moved to HyperFrames, and older ones stayed in Remotion.',
+      },
+      {
+        head: 'Spell words the way the voice needs them',
+        body: 'Each TTS engine mispronounces “AI” differently. The fix lives in the pipeline, one spelling per engine and confirmed by transcription, so no script has to remember it.',
+      },
+      {
+        head: 'Safe zones measured, not guessed',
+        body: 'Instagram’s header, caption and button column were measured on a phone preview. Every caption and character is kept inside the area they don’t cover.',
+      },
+      {
+        head: 'Client work stays out of the public repo',
+        body: 'The pipeline is public; voice takes and client brand kits are local only. Making it shareable did not mean publishing anyone’s voice.',
+      },
+    ],
+    results: [
+      'Reels for my own feed and for clients are produced end to end on one laptop, with no paid video or voice service.',
+      'The cloned voice passed the only test that counts: I listened and it sounded like me.',
+    ],
+    lessons: [
+      'The first voice clone failed because of the recording, not the model: a quiet, casual clip of me chatting. Re-recording a clean, scripted training set fixed what no amount of tuning could.',
+      'I built the Remotion version first and only compared it with HyperFrames later. Running the bake-off before writing a single reel would have saved a rebuild.',
+    ],
+    cta: { lead: 'Want reels like these for your brand?', label: 'Talk to ANTA', href: 'https://theanta.com' },
+  },
+
   /* --- client, web ------------------------------------------------------ */
+
+  {
+    slug: 'sdr-outreach',
+    kind: 'client',
+    platform: 'Web',
+    status: 'live',
+    name: 'SDR Outreach Platform',
+    title: 'One screen for a sales team that calls, emails and messages',
+    seoTitle: 'SDR Outreach Platform: calls, email and LinkedIn in one tool',
+    description:
+      'An internal outreach tool for SDRs: a power dialer, email and LinkedIn tasks, campaigns and call scripts in one place, plus a lab that tests live AI call coaching. Next.js and Supabase.',
+    result: 'Calls, emails and LinkedIn tasks run from one screen, from imported lead to booked meeting.',
+    short: 'Calls, email and LinkedIn in one queue.',
+    role: 'Full stack: product and build',
+    platformLabel: 'Web',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Supabase', 'Cloud telephony API', 'Streaming speech-to-text', 'LLM APIs', 'Sentry', 'Playwright'],
+    problem: [
+      'An SDR’s day is spread across a dialer, an inbox, LinkedIn, a spreadsheet of leads and a call script in another tab. Each switch costs time, and the notes from a call rarely make it back to the lead.',
+      'The job ends when a meeting is booked, so the tool has to be built around getting there, not around storing contacts.',
+    ],
+    built: [
+      'The application: lead imports, prospects and contacts, campaigns, call scripts, tasks across phone, email and LinkedIn, a power dialer on a cloud telephony provider, and reports.',
+      'A coaching lab that streams the same live call to several speech-to-text models at once and asks several AI models for a tip, timing every step, so the team could pick a live-coaching stack on measured latency.',
+    ],
+    decisions: [
+      {
+        head: 'Specs first, in order of precedence',
+        body: 'An architecture plan, a system design and a requirements document were written before code, and ranked. When two disagree, the higher one wins, and a rule none of them settles is asked about rather than invented.',
+      },
+      {
+        head: 'Every vendor behind one adapter',
+        body: 'Telephony, contact data, speech-to-text and the AI coach each live in a provider folder, with a fake for tests. Swapping a vendor is one file, and the rest of the app never imports a vendor SDK.',
+      },
+      {
+        head: 'Measure the coach before building it',
+        body: 'Live coaching only helps if the tip arrives before the conversation has moved on. The lab ran real calls through each model and ranked them on speed and reliability, and stored no audio or transcript while doing it.',
+      },
+      {
+        head: 'Vendor keys never reach the browser',
+        body: 'The browser streams audio with a short-lived token issued by the server, checked against the user’s permissions, so the speech vendors’ keys stay server-side.',
+      },
+    ],
+    results: [
+      'The SDR team works its calls, emails and LinkedIn tasks from one tool.',
+      'The live-coaching choice was made from measured runs on real calls, not from vendor claims.',
+    ],
+    cta: CLIENT_CTA,
+  },
+
+  {
+    slug: 'nakshatra-vedshala',
+    kind: 'client',
+    platform: 'Web',
+    status: 'live',
+    link: { href: 'https://www.nakshatravedshala.org/', label: 'Visit the site' },
+    name: 'Nakshatra Vedshala',
+    title: 'A 1946 observatory and manuscript library, explained on the web',
+    seoTitle: 'Nakshatra Vedshala: a website for a Himalayan observatory',
+    description:
+      'A bilingual website for a family-run observatory and manuscript library in Devprayag, teaching Jyotisha as the tradition defines it. Astro on Cloudflare Pages.',
+    result: 'A static, bilingual site built around the sky, time, the world and the individual, in that order.',
+    short: 'A 1946 observatory, online.',
+    client: 'Nakshatra Vedshala, Devprayag',
+    role: 'Design and development, end to end',
+    platformLabel: 'Web',
+    stack: ['Astro', 'Cloudflare Pages', 'Playwright', 'Design system'],
+    problem: [
+      'The Nakshatra Vedshala has kept instruments, thousands of manuscripts and a living tradition of Jyotisha since 1946, on a hill above the Devprayag Sangam. Online, it was a few travel-blog mentions.',
+      'Students, astro-tourists, pilgrims and donors each want something different from it, and none of them should be sold a prediction.',
+    ],
+    built: [
+      'The design, from a moodboard and concepts to a chosen direction and a clickable prototype, then a faithful port of that prototype to a static Astro site.',
+      'A knowledge base of the Vedshala’s history, people, instruments and manuscripts, with every image credited and every unconfirmed fact marked for the family to check.',
+    ],
+    decisions: [
+      {
+        head: 'Teach, never sell predictions',
+        body: 'The copy explains the tradition in its own terms, “in Jyotisha, X is considered…”, and the site’s purpose is education. Donations are tied to specific goals, such as digitising a manuscript.',
+      },
+      {
+        head: 'Structure from the tradition itself',
+        body: 'Content follows the three branches of Jyotisha, and the learning path runs from the sky, to time, to the world, to the individual, with a site-wide Sanskrit glossary.',
+      },
+      {
+        head: 'The prototype is the test',
+        body: 'Every page is compared against its prototype page on desktop and phone by automated tests, and the sky calculations are checked against the prototype’s own values, so the port can’t drift from what was approved.',
+      },
+    ],
+    results: ['A static site that a small family can keep running at almost no cost, faithful to the approved design on desktop and phone.'],
+    cta: CLIENT_CTA,
+  },
+
+  {
+    slug: 'gourmet-address',
+    kind: 'client',
+    platform: 'Web',
+    status: 'live',
+    link: { href: 'https://thegourmetaddress.com/', label: 'Visit the site' },
+    name: 'The Gourmet Address',
+    title: 'A travel and food journal that reads like a magazine',
+    seoTitle: 'The Gourmet Address: an editorial WordPress theme',
+    description:
+      'An editorial homepage design for a travel and food journal, from a moodboard of travel magazines to a custom WordPress theme the client edits without a developer.',
+    result: 'A custom WordPress theme whose homepage text and photos are all editable in the Customizer.',
+    short: 'An editorial travel and food journal.',
+    client: 'The Gourmet Address',
+    role: 'Design and development: the theme, end to end',
+    platformLabel: 'Web · WordPress',
+    stack: ['WordPress theme', 'PHP', 'Vanilla JS', 'CSS'],
+    problem: [
+      'A travel and food brand wanted a journal that feels like a travel magazine, not a blog template, and that its own team can keep updated.',
+    ],
+    built: [
+      'A moodboard drawn from leading travel magazines, desktop and phone homepage designs, and a custom WordPress theme that ships with its journal categories and homepage settings.',
+    ],
+    decisions: [
+      {
+        head: 'Design on both screens before any code',
+        body: 'Desktop and phone homepages were designed side by side, so the phone layout is a design of its own rather than the desktop squeezed down.',
+      },
+      {
+        head: 'Everything editable without a developer',
+        body: 'Homepage text, photos and the newsletter form live in the WordPress Customizer, and the categories are created when the theme is activated.',
+      },
+      {
+        head: 'Motion that respects the reader',
+        body: 'All motion is a small vanilla script on the homepage only, and it turns off when the reader’s device asks for reduced motion.',
+      },
+    ],
+    results: ['The client’s team edits the homepage and publishes journal posts without a developer.'],
+    cta: CLIENT_CTA,
+  },
 
   {
     slug: 'zeiss-microscopy',
     kind: 'client',
     platform: 'Web',
-    status: 'pending',
-    pending: [
-      'Your role on the project.',
-    ],
+    status: 'live',
     name: 'ZEISS Microscopy',
     title: 'One component system for every ZEISS light microscope line',
     seoTitle: 'ZEISS Microscopy: a React product platform',
     description:
       'A React component system for the ZEISS light microscope product pages: reusable across upright, inverted and digital lines, wired to content APIs so copy ships without a deploy.',
     result: 'Reusable components across upright, inverted and digital product lines; content ships without a deploy.',
+    short: 'One system for every microscope line.',
     client: 'ZEISS',
-    role: '[Add role]',
+    role: 'Front end, API integration and state management',
     platformLabel: 'Web',
     stack: ['React', 'Component library', 'Content APIs', 'ZEISS global design system'],
     link: { href: 'https://www.zeiss.com/microscopy/us/home.html', label: 'ZEISS Microscopy' },
@@ -292,6 +486,7 @@ export const studies: Study[] = [
     ],
     built: [
       'A set of reusable React components that render the product pages dynamically for each microscope line, connected to content APIs so editors change content without a code deployment.',
+      'The API integration and the front end’s state management, so every product page reads its content the same way.',
     ],
     decisions: [
       {
@@ -316,18 +511,16 @@ export const studies: Study[] = [
     slug: 'iot-industry',
     kind: 'client',
     platform: 'Web',
-    status: 'pending',
-    pending: [
-      'Your role on the project.',
-    ],
+    status: 'live',
     name: 'IoT Industry',
     title: 'Live factory sensor data a manager can read at a glance',
     seoTitle: 'IoT Industry: a real-time factory dashboard',
     description:
       'A React dashboard for factory managers, fed by Node and Express APIs streaming real-time machine sensor data into reusable chart and table components.',
     result: 'Real-time machine data streamed into reusable charts and tables for factory managers.',
+    short: 'Factory machines, read live.',
     client: 'IoT Industry',
-    role: '[Add role]',
+    role: 'Front end, back end and deployment, plus the IoT link for one machine',
     platformLabel: 'Web',
     stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Real-time data'],
     link: { href: 'https://ioti.io/', label: 'ioti.io' },
@@ -335,7 +528,8 @@ export const studies: Study[] = [
       'Factory machines produce a constant stream of sensor readings. Raw, that stream is useless to the manager who has to decide what to act on today.',
     ],
     built: [
-      'Node and Express APIs that stream real-time sensor data to a React frontend, and a set of reusable chart and table components that turn it into interactive views for factory managers.',
+      'Node and Express APIs, which I also deployed, that stream real-time sensor data to a React frontend, and a set of reusable chart and table components that turn it into interactive views for factory managers.',
+      'The IoT connection for one of the factory machines, from the device to the dashboard.',
     ],
     decisions: [
       {
@@ -360,18 +554,16 @@ export const studies: Study[] = [
     slug: 'appwalker',
     kind: 'client',
     platform: 'Web',
-    status: 'pending',
-    pending: [
-      'Your role on the project.',
-    ],
+    status: 'live',
     name: 'AppWalker',
     title: 'A recipe platform built to take new features without a rewrite',
     seoTitle: 'AppWalker: a React recipe-sharing platform',
     description:
       'The React frontend for a recipe-sharing and culinary community platform: recipe creation, step-by-step instructions and ingredient management, with an editor-friendly admin.',
     result: 'Recipe creation, step-by-step instructions and ingredient management in React.',
+    short: 'Recorded recipes that train new cooks.',
     client: 'AppWalker',
-    role: '[Add role]',
+    role: 'Front end and back end',
     platformLabel: 'Web',
     stack: ['React', 'Component architecture'],
     link: { href: 'https://appwalker-technology.com/', label: 'appwalker-technology.com' },
@@ -379,7 +571,7 @@ export const studies: Study[] = [
       'A culinary community needs recipes that are easy to write and easy to follow, and a team that can keep adding features without breaking what is there.',
     ],
     built: [
-      'The React frontend for creating recipes, writing step-by-step instructions and managing ingredients, with an admin that editors can use without a developer.',
+      'The React front end and the back end behind it: creating recipes, writing step-by-step instructions and managing ingredients, with an admin that editors can use without a developer.',
     ],
     decisions: [
       {
@@ -401,27 +593,24 @@ export const studies: Study[] = [
     slug: 'sonee-sports',
     kind: 'client',
     platform: 'Mobile',
-    status: 'pending',
-    pending: [
-      'Your role on the project.',
-      'App Store and Play Store links.',
-    ],
+    status: 'live',
     name: 'Sonee Sports',
     title: 'A sports store and loyalty app, built from scratch for iOS and Android',
     seoTitle: 'Sonee Sports: React Native e-commerce app',
     description:
       'An e-commerce and loyalty rewards app for Android and iOS, built from scratch in React Native CLI: product listing, cart, checkout and performance work driven by analytics.',
     result: 'Product listing, cart, checkout and loyalty rewards on Android and iOS, from an empty repo.',
+    short: 'Shop, run, earn rewards.',
     client: 'Sonee Sports',
-    role: '[Add role]',
+    role: 'Front-end screens',
     platformLabel: 'Android & iOS',
     stack: ['React Native CLI', 'REST APIs', 'Analytics'],
-    link: undefined,
+    link: { href: 'https://apps.apple.com/app/sonee-sports/id6443951631', label: 'App Store' },
     problem: [
       'A sports retailer wanted its store and its loyalty rewards in one app, on both platforms, that stays fast on the phones its customers actually own.',
     ],
     built: [
-      'The app, from scratch in React Native CLI: product listing, cart and checkout flows on REST APIs, and the loyalty rewards around them.',
+      'The app’s screens in React Native CLI: product listing, cart, checkout and the loyalty rewards around them.',
     ],
     decisions: [
       {
@@ -441,27 +630,23 @@ export const studies: Study[] = [
     slug: 'la-pte',
     kind: 'client',
     platform: 'Mobile',
-    status: 'pending',
-    pending: [
-      'Your role on the project.',
-      'App Store and Play Store links.',
-      'What you built on the app, and one or two decisions worth explaining.',
-    ],
+    status: 'live',
     name: 'LA-PTE',
     title: 'PTE exam practice in a phone-sized app',
     seoTitle: 'LA-PTE: a React Native PTE prep app',
     description: 'A React Native app for Android and iOS that helps students prepare for the PTE Academic and PTE Core English exams.',
     result: 'PTE Academic and Core preparation on Android and iOS.',
+    short: 'PTE practice, scored word by word.',
     client: 'LA-PTE',
-    role: '[Add role]',
+    role: 'Front-end screens',
     platformLabel: 'Android & iOS',
     stack: ['React Native'],
-    link: undefined,
+    link: { href: 'https://apps.apple.com/app/pte-practice-ai-mock-tests/id6443614190', label: 'App Store' },
     problem: [
       'Students preparing for the PTE exams want to practise in the gaps of a day, which means on their phone.',
     ],
-    built: ['[Add what you built on the app]'],
-    decisions: [{ head: '[Add a decision]', body: '[Add the reason]' }],
+    built: ['The app’s front-end screens in React Native, for Android and iOS.'],
+    decisions: [],
     results: ['One React Native codebase serves PTE practice on both Android and iOS.'],
     cta: CLIENT_CTA,
   },
