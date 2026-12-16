@@ -232,6 +232,7 @@ export const SiteFooter = () => (
           <Link to="/scorecard" className="pf-underline" style={footLink}>We audit ourselves</Link>
           <Link to="/notes" className="pf-underline" style={footLink}>Blog</Link>
           <Link to="/work" className="pf-underline" style={footLink}>Case studies</Link>
+          <a href="https://reelrig.anadithakur.in/" className="pf-underline" style={footLink}>Reel Rig ↗</a>
           <a href={PORTFOLIO_ORIGIN} className="pf-underline" style={footLink}>Portfolio ↗</a>
           <a href={`mailto:${site.email}`} className="pf-underline" style={footLink}>Email</a>
         </nav>

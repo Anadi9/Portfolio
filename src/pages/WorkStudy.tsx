@@ -113,6 +113,7 @@ const StudyPage = ({ study }: { study: Study }) => {
           url: `${ORIGIN}${path}`,
           author: { '@type': 'Person', '@id': PERSON_ID, name: 'Anadi Thakur', url: PORTFOLIO_ORIGIN },
           publisher: BUSINESS_REF,
+          ...(study.product ? { about: { '@type': 'SoftwareApplication', '@id': study.product.id, name: study.product.name, url: study.product.url } } : {}),
         }}
       />
       <Column>

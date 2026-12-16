@@ -241,6 +241,7 @@ ${posts.map((p) => `- [${p.title}](${p.url}): ${p.summary}`).join('\n')}
 ## Optional
 
 - [Case studies](${ORIGIN}/work): before-and-after write-ups of shipped work.
+- [Reel Rig](https://reelrig.anadithakur.in/): Anadi's script-to-reel maker for the Mac (English and Hindi), sold on its own site; how it was built: ${ORIGIN}/work/reel-rig
 - [Portfolio](https://portfolio.anadithakur.in/): past work and background.
 - [RSS feed](${ORIGIN}/rss.xml)
 - [Every note in full](${ORIGIN}/llms-full.txt): this file plus the full text of each note, as markdown.
