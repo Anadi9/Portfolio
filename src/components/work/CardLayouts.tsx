@@ -181,7 +181,7 @@ const ReelRig = ({ study, t }: Props) => (
         SCRIPT → VOICE → FILM
       </span>
       <h2 style={{ margin: 0, font: `900 46px/0.9 ${t.head}`, textTransform: 'uppercase', color: '#F4F4F2' }}>
-        Reel
+        Reel{' '}
         <br />
         <span style={{ background: '#D4FF3A', color: '#0A0A0C', padding: '0 6px' }}>Rig.</span>
       </h2>

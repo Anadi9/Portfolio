@@ -27,7 +27,7 @@ export const PERSON = {
   jobTitle: 'Full-stack engineer',
   url: PORTFOLIO_ORIGIN,
   email: `mailto:${site.email}`,
-  sameAs: [site.github],
+  sameAs: [site.github, 'https://www.instagram.com/the.anadi/'],
   worksFor: { '@id': BUSINESS_ID },
   knowsAbout: [
     'Production readiness',

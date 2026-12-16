@@ -54,6 +54,8 @@ export type Study = {
   platformLabel: string;
   stack: string[];
   link?: { href: string; label: string };
+  /** The product this study is about, as its own site's JSON-LD entity. */
+  product?: { name: string; url: string; id: string };
 
   /** The problem, and who has it. 2–3 sentences, split into paragraphs. */
   problem: string[];
@@ -278,7 +280,7 @@ export const studies: Study[] = [
     status: 'live',
     name: 'Reel Rig',
     title: 'Short-form video in my own voice, for nothing a month',
-    seoTitle: 'Reel Rig: a $0 pipeline for voiced vertical reels',
+    seoTitle: 'How I built Reel Rig, a script-to-reel maker for Mac',
     description:
       'A local pipeline that turns a script into a finished 9:16 reel: a cloned voice from open-source TTS, scenes written as HTML and rendered with headless Chrome, and per-client brand kits.',
     result: 'A script goes in and a finished, loudness-normalised 9:16 MP4 comes out, voiced in my own cloned voice.',
@@ -287,7 +289,8 @@ export const studies: Study[] = [
     timeline: 'Oct 2026',
     platformLabel: 'Local · macOS',
     stack: ['HyperFrames', 'Remotion', 'Chatterbox TTS', 'Kokoro · Piper', 'Whisper', 'GSAP', 'ffmpeg', 'Kaggle GPU'],
-    link: { href: 'https://github.com/Anadi9/reel-rig', label: 'Reel Rig on GitHub' },
+    link: { href: 'https://reelrig.anadithakur.in/', label: 'Reel Rig' },
+    product: { name: 'Reel Rig', url: 'https://reelrig.anadithakur.in/', id: 'https://reelrig.anadithakur.in/#product' },
     problem: [
       'Posting short videos every week means voiceover, motion graphics and editing every week. Paying a studio or an AI video subscription for that costs more than the reels earn.',
       'Text-to-speech voices that come free sound like text-to-speech, and a feed in someone else’s voice is not my feed.',
@@ -327,7 +330,7 @@ export const studies: Study[] = [
       'The first voice clone failed because of the recording, not the model: a quiet, casual clip of me chatting. Re-recording a clean, scripted training set fixed what no amount of tuning could.',
       'I built the Remotion version first and only compared it with HyperFrames later. Running the bake-off before writing a single reel would have saved a rebuild.',
     ],
-    cta: { lead: 'Want reels like these for your brand?', label: 'Talk to ANTA', href: 'https://theanta.com' },
+    cta: { lead: 'Make reels like these on your own Mac.', label: 'Get Reel Rig', href: 'https://reelrig.anadithakur.in/' },
   },
 
   /* --- client, web ------------------------------------------------------ */

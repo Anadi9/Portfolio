@@ -4,6 +4,7 @@ import Index from './Index';
 import IntroLoader from '@/components/IntroLoader';
 import { Seo, PORTFOLIO_ORIGIN } from '@/components/Seo';
 import { site } from '@/data/portfolio';
+import { PERSON } from '@/lib/schema';
 
 const TITLE = `${site.name} · Full-stack engineer for the AI era`;
 const DESCRIPTION =
@@ -38,15 +39,7 @@ const Home = () => {
         path="/"
         origin={PORTFOLIO_ORIGIN}
         type="website"
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: site.name,
-          jobTitle: site.role,
-          url: PORTFOLIO_ORIGIN,
-          email: `mailto:${site.email}`,
-          sameAs: [site.github],
-        }}
+        jsonLd={{ '@context': 'https://schema.org', ...PERSON }}
       />
 
       {/*
